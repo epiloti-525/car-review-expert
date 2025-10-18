@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Report: 2005 Ferrari 360 Spider - Car Review Expert</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .gallery-carousel {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .gallery-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        .gallery-carousel .slide {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+        .lds-dual-ring {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+        }
+        .lds-dual-ring:after {
+            content: " ";
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin: 8px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            border-color: #4f46e5 transparent #4f46e5 transparent;
+            animation: lds-dual-ring 1.2s linear infinite;
+        }
+        @keyframes lds-dual-ring {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .prose h3 {
+            margin-bottom: 0.5em;
+        }
+        .prose ul {
+            margin-top: 0.5em;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="car-review-expert-homepage.html" class="text-2xl font-bold text-blue-700">Car Review Expert</a>
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Reports</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Makes</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">About</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Subscribe</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">Become a Member</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 lg:px-6 py-8">
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="text-sm text-gray-500 mb-4 breadcrumb">
+            <a href="car-review-expert-homepage.html">Home</a> &gt; 
+            <a href="#">Reports</a> &gt; 
+            <span>2005 Ferrari 360 Spider</span>
+        </nav>
+
+        <!-- Report Header -->
+        <header class="mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900">2005 Ferrari 360 Spider</h1>
+            <p class="text-lg text-gray-600 mt-2">A comprehensive analysis of a well-maintained example in Tour de France Blue.</p>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left/Main Column -->
+            <div class="lg:col-span-2 space-y-12">
+                
+                <!-- Image Gallery -->
+                <section>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="relative">
+                            <div id="gallery" class="gallery-carousel flex overflow-x-auto">
+                                <div class="slide"><img src="https://placehold.co/800x500/022c5e/ffffff?text=Ferrari+360+Front" alt="Ferrari Front View" class="w-full h-auto object-cover"></div>
+                                <div class="slide"><img src="https://placehold.co/800x500/022c5e/ffffff?text=Ferrari+360+Side" alt="Ferrari Side View" class="w-full h-auto object-cover"></div>
+                                <div class="slide"><img src="https://placehold.co/800x500/022c5e/ffffff?text=Ferrari+360+Engine" alt="Ferrari Engine Bay" class="w-full h-auto object-cover"></div>
+                                <div class="slide"><img src="https://placehold.co/800x500/022c5e/ffffff?text=Ferrari+360+Interior" alt="Ferrari Interior" class="w-full h-auto object-cover"></div>
+                            </div>
+                            <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-opacity">&larr;</button>
+                            <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-opacity">&rarr;</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Vehicle Condition & Modifications -->
+                <section>
+                    <h2 class="text-3xl font-bold border-b pb-2 mb-4">Vehicle Condition & Modifications</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+                        <p><strong>Mileage:</strong> 16,865 km</p>
+                        <p><strong>Condition:</strong> Excellent. Well-maintained with no accidents or damage reported. The exterior and interior both appear to be in pristine condition.</p>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">Exterior Modifications:</h3>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>Front PPF (Partial Paint Protection Film) on half hood, mirrors, and bumper</li>
+                                <li>Painted rear grill</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">Interior Modifications:</h3>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>Daytona seats</li>
+                                <li>Cavallino embroidered on seats</li>
+                                <li>Roll-over bars covered in leather</li>
+                                <li>Custom floor mats</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Pricing & Market Value -->
+                <section>
+                    <h2 class="text-3xl font-bold border-b pb-2 mb-4">Pricing & Market Value</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                         <p class="mb-4">Comparable Ferrari 360 Spider models with similar mileage and condition are generally priced between <strong>$125,000 and $150,000</strong>. The asking price of $137,900 is consistent with the market value for this model and condition.</p>
+                         <img src="https://i.imgur.com/8Q1x2fM.png" alt="Market Value Infographic" class="w-full h-auto rounded-lg">
+                    </div>
+                </section>
+                
+                <!-- CARFAX Report Analysis -->
+                <section>
+                    <h2 class="text-3xl font-bold border-b pb-2 mb-4">CARFAX Report Analysis</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+                         <h3 class="font-semibold text-xl mb-2">Overview</h3>
+                         <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>VIN:</strong> Not provided</li>
+                            <li><strong>Ownership:</strong> Multiple owners</li>
+                            <li><strong>Location:</strong> Quebec, Canada</li>
+                            <li><strong>Service Records:</strong> 14 service history records</li>
+                            <li><strong>Condition:</strong> No accidents or damage reported</li>
+                         </ul>
+                         <h3 class="font-semibold text-xl mt-4 mb-2">Mileage Consistency Analysis</h3>
+                         <p>The reported mileage over time appears consistent with expected usage patterns for a luxury vehicle. The accumulation is regular and predictable.</p>
+                         <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 mt-2">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mileage</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr><td class="px-6 py-4 whitespace-nowrap">Nov 30, 2010</td><td class="px-6 py-4 whitespace-nowrap">2,932 miles</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap">Jun 27, 2013</td><td class="px-6 py-4 whitespace-nowrap">3,033 miles</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap">Jan 16, 2014</td><td class="px-6 py-4 whitespace-nowrap">4,284 miles</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap">Feb 13, 2015</td><td class="px-6 py-4 whitespace-nowrap">6,372 miles</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap">Feb 21, 2020</td><td class="px-6 py-4 whitespace-nowrap">9,339 miles</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap">Mar 9, 2023</td><td class="px-6 py-4 whitespace-nowrap">16,166 km</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Picture Analysis -->
+                <section>
+                    <h2 class="text-3xl font-bold border-b pb-2 mb-4">Picture Analysis</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+                        <p>The photos confirm the "Excellent" condition rating. The Tour de France Blue paint shows a deep gloss with no visible flaws. The beige interior is exceptionally clean, with minimal wear. The engine bay is spotless, indicating meticulous care.</p>
+                    </div>
+                </section>
+                
+                <!-- Mechanical Reliability & Maintenance -->
+                <section>
+                    <h2 class="text-3xl font-bold border-b pb-2 mb-4">Mechanical Reliability & Maintenance</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+                        <h3 class="text-xl font-semibold">Common Issues & Costs</h3>
+                        <p>Typical issues with the 360 Spider include clutch wear, F1 transmission issues, and suspension component wear. Below are estimated costs in Canada.</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li><strong>Clutch Replacement:</strong> $3,500 - $5,500</li>
+                            <li><strong>F1 Actuator Replacement:</strong> $6,200 - $9,000</li>
+                            <li><strong>Suspension Bushings:</strong> $1,900 - $3,100</li>
+                            <li><strong>Timing Belt Service:</strong> $2,000 - $3,300</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mt-4">Summary</h3>
+                        <p>Maintaining a Ferrari 360 involves significant costs. Potential owners should budget for an annual maintenance range of $3,000 to $5,000 and be prepared for these larger service items.</p>
+                        <p><strong>Average Annual Insurance (Canada):</strong> $2,500 - $4,000</p>
+                    </div>
+                </section>
+
+            <!-- Car Evaluation Grid & Scoring System (90-point total) -->
+<section id="car-evaluation-grid">
+  <h2 class="text-3xl font-bold border-b pb-2 mb-4 text-indigo-800">Car Evaluation Grid & Scoring System</h2>
+
+  <!-- Totals Header -->
+  <div class="bg-indigo-50 p-6 rounded-xl shadow-md mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+      <div>
+        <p class="text-sm text-gray-600">Overall Score (out of 90)</p>
+        <p id="overall-points" class="text-3xl font-extrabold text-indigo-900">0 / 90</p>
+      </div>
+      <div>
+        <p class="text-sm text-gray-600">Completion</p>
+        <p id="completion-status" class="text-xl font-semibold text-gray-800">0 of 18 sub-criteria scored</p>
+      </div>
+      <div class="flex gap-3 md:justify-end">
+        <button id="reset-grid" class="px-4 py-2 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-100 transition-colors">Reset</button>
+        <button id="export-grid" class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">Export JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category: Exterior Condition (20) -->
+  <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-2xl font-bold">1. Exterior Condition</h3>
+      <span id="subtotal-exterior" class="text-sm px-2 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">0 / 20</span>
+    </div>
+
+    <!-- Paint & Bodywork (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Paint and Bodywork (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="paint_bodywork" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="paint_bodywork" value="5" class="score-radio"> No touch-ups/bodywork (5)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="paint_bodywork" value="4" class="score-radio"> Minor touch-ups/bodywork (4)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="paint_bodywork" value="3" class="score-radio"> Minor scratches/dings (3)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="paint_bodywork" value="2" class="score-radio"> Needs refinishing/body repair (2)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="paint_bodywork" value="1" class="score-radio"> Major scratches/dents (1)
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Rust (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Rust (5)</legend>
+      <div class="grid md:grid-cols-3 gap-2" data-criterion="rust" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="rust" value="5" class="score-radio"> No rust (5)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="rust" value="3" class="score-radio"> Minor rust (3)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="rust" value="1" class="score-radio"> Major rust (1)
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Wheels & Tires (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Wheels and Tires (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="wheels_tires" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="wheels_tires" value="5" class="score-radio"> Flawless, matching, 75%+ tread (5)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="wheels_tires" value="4" class="score-radio"> Minor scratches, 50%+ tread (4)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="wheels_tires" value="3" class="score-radio"> Repairable scratches, 50% tread (3)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="wheels_tires" value="2" class="score-radio"> Major scratches, mismatched tires (2)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="wheels_tires" value="1" class="score-radio"> Warped, need replacement (1)
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Glass & Mirrors (5) -->
+    <fieldset>
+      <legend class="font-semibold mb-2">Glass and Mirrors (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="glass_mirrors" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="glass_mirrors" value="5" class="score-radio"> Flawless (5)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="glass_mirrors" value="4" class="score-radio"> Minor chips (4)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="glass_mirrors" value="3" class="score-radio"> Repairable chips (3)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="glass_mirrors" value="2" class="score-radio"> Cracks needing replacement (2)
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50">
+          <input type="radio" name="glass_mirrors" value="1" class="score-radio"> Broken (1)
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- Category: Interior Condition (20) -->
+  <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-2xl font-bold">2. Interior Condition</h3>
+      <span id="subtotal-interior" class="text-sm px-2 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">0 / 20</span>
+    </div>
+
+    <!-- Seats & Upholstery (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Seats and Upholstery (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="seats" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="seats" value="5" class="score-radio"> Flawless, no wear (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="seats" value="4" class="score-radio"> Minor wear/blemishes (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="seats" value="3" class="score-radio"> Visible wear, minor tears (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="seats" value="2" class="score-radio"> Substantial wear, small tears (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="seats" value="1" class="score-radio"> Major tears, needs replacement (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Dashboard & Controls (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Dashboard and Controls (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="dashboard" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="dashboard" value="5" class="score-radio"> Flawless, all functional (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="dashboard" value="4" class="score-radio"> Minor cosmetic defects (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="dashboard" value="3" class="score-radio"> Minor defects, all functional (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="dashboard" value="2" class="score-radio"> Major defects, some functional issues (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="dashboard" value="1" class="score-radio"> Multiple non-functional elements (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Cleanliness & Odor (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Cleanliness and Odor (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="cleanliness" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="cleanliness" value="5" class="score-radio"> Spotless, no odor (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="cleanliness" value="4" class="score-radio"> Minor dirt, no odor (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="cleanliness" value="3" class="score-radio"> Some dirt, minor odor (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="cleanliness" value="2" class="score-radio"> Noticeable dirt, noticeable odor (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="cleanliness" value="1" class="score-radio"> Dirty, strong odor (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Electronics (5) -->
+    <fieldset>
+      <legend class="font-semibold mb-2">Electronics (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="electronics" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="electronics" value="5" class="score-radio"> All functional (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="electronics" value="4" class="score-radio"> Minor issues (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="electronics" value="3" class="score-radio"> Some functional issues (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="electronics" value="2" class="score-radio"> Multiple issues (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="electronics" value="1" class="score-radio"> Major non-functional elements (1)</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- Category: Mechanical Condition (30) -->
+  <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-2xl font-bold">3. Mechanical Condition</h3>
+      <span id="subtotal-mechanical" class="text-sm px-2 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">0 / 30</span>
+    </div>
+
+    <!-- Engine (10) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Engine (10)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="engine" data-max="10">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="engine" value="10" class="score-radio"> Excellent, no issues (10)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="engine" value="8" class="score-radio"> Minor issues (8)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="engine" value="6" class="score-radio"> Some servicing needed (6)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="engine" value="4" class="score-radio"> Major servicing needed (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="engine" value="2" class="score-radio"> Major problems, needs replacement (2)</label>
+      </div>
+    </fieldset>
+
+    <!-- Transmission (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Transmission (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="transmission" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="transmission" value="5" class="score-radio"> Excellent, no issues (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="transmission" value="4" class="score-radio"> Minor issues (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="transmission" value="3" class="score-radio"> Some servicing needed (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="transmission" value="2" class="score-radio"> Major servicing needed (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="transmission" value="1" class="score-radio"> Major problems, needs replacement (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Brakes (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Brakes (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="brakes" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="brakes" value="5" class="score-radio"> Excellent, no issues (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="brakes" value="4" class="score-radio"> Minor wear (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="brakes" value="3" class="score-radio"> Some servicing needed (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="brakes" value="2" class="score-radio"> Major servicing needed (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="brakes" value="1" class="score-radio"> Major problems, needs replacement (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Suspension (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Suspension (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="suspension" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="suspension" value="5" class="score-radio"> Excellent, no issues (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="suspension" value="4" class="score-radio"> Minor wear (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="suspension" value="3" class="score-radio"> Some servicing needed (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="suspension" value="2" class="score-radio"> Major servicing needed (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="suspension" value="1" class="score-radio"> Major problems, needs replacement (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Exhaust System (5) -->
+    <fieldset>
+      <legend class="font-semibold mb-2">Exhaust System (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="exhaust" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="exhaust" value="5" class="score-radio"> Excellent, no issues (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="exhaust" value="4" class="score-radio"> Minor wear (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="exhaust" value="3" class="score-radio"> Some servicing needed (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="exhaust" value="2" class="score-radio"> Major servicing needed (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="exhaust" value="1" class="score-radio"> Major problems, needs replacement (1)</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- Category: History & Documentation (20) -->
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-2xl font-bold">4. History and Documentation</h3>
+      <span id="subtotal-history" class="text-sm px-2 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">0 / 20</span>
+    </div>
+
+    <!-- Title & Registration (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Title and Registration (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="title" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="title" value="5" class="score-radio"> Clean title (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="title" value="4" class="score-radio"> Minor issues (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="title" value="2" class="score-radio"> Major issues (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="title" value="1" class="score-radio"> Salvage title (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Service Records (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Service Records (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="service_records" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="service_records" value="5" class="score-radio"> Complete, verifiable (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="service_records" value="4" class="score-radio"> Most records available (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="service_records" value="3" class="score-radio"> Some records available (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="service_records" value="2" class="score-radio"> Few records available (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="service_records" value="1" class="score-radio"> No records (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Safety & Smog (5) -->
+    <fieldset class="mb-6">
+      <legend class="font-semibold mb-2">Safety and Smog Inspection (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="inspection" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="inspection" value="5" class="score-radio"> Passes all inspections (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="inspection" value="4" class="score-radio"> Minor issues (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="inspection" value="3" class="score-radio"> Some issues (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="inspection" value="2" class="score-radio"> Major issues (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="inspection" value="1" class="score-radio"> Fails inspections (1)</label>
+      </div>
+    </fieldset>
+
+    <!-- Recalls & Campaigns (5) -->
+    <fieldset>
+      <legend class="font-semibold mb-2">Recalls and Campaigns (5)</legend>
+      <div class="grid md:grid-cols-2 gap-2" data-criterion="recalls" data-max="5">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="recalls" value="5" class="score-radio"> All performed (5)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="recalls" value="4" class="score-radio"> Minor recalls outstanding (4)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="recalls" value="3" class="score-radio"> Some recalls outstanding (3)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="recalls" value="2" class="score-radio"> Major recalls outstanding (2)</label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-slate-50"><input type="radio" name="recalls" value="1" class="score-radio"> Multiple major recalls (1)</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <!-- Legend -->
+  <div class="text-sm text-gray-600 mt-3">
+    <p>Scoring scale reflects your specification for each sub-criterion. Total possible points: 90.</p>
+  </div>
+</section>
+                   
+                <!-- Final Summary -->
+                <section>
+                    <h2 class="text-3xl font-bold border-b pb-2 mb-4">Final Summary</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                         <p>The 2005 Ferrari 360 Spider analyzed here is an exceptional example. With a clean history, consistent service records, and pristine condition, it represents the top tier of the market. The asking price is fair and aligns with its high quality. Potential buyers should be prepared for the significant, but expected, maintenance costs associated with Ferrari ownership.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Sidebar -->
+            <aside class="space-y-8">
+                
+                <!-- AI-Powered Insights -->
+                <div class="bg-indigo-50 p-6 rounded-2xl shadow-md border border-indigo-200">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">✨ AI-Powered Insights</h3>
+                    <div class="space-y-4">
+                        <button class="ai-button w-full text-left p-4 rounded-lg bg-white hover:bg-indigo-100 transition-colors shadow-sm" data-prompt="Summarize the key takeaways from this report on the 2005 Ferrari 360 Spider.">
+                            <span class="font-semibold">AI Report Summary</span><br>
+                            <span class="text-sm text-gray-600">Get the key takeaways in seconds.</span>
+                        </button>
+                        <button class="ai-button w-full text-left p-4 rounded-lg bg-white hover:bg-indigo-100 transition-colors shadow-sm" data-prompt="Analyze the current market trend for the Ferrari 360. Is it appreciating, depreciating, or stable?">
+                            <span class="font-semibold">Market Trend Analysis</span><br>
+                            <span class="text-sm text-gray-600">Is this model's value rising?</span>
+                        </button>
+                        <button class="ai-button w-full text-left p-4 rounded-lg bg-white hover:bg-indigo-100 transition-colors shadow-sm" data-prompt="What is the general owner sentiment for the Ferrari 360 Spider? Summarize common praises and complaints.">
+                             <span class="font-semibold">Owner Sentiment</span><br>
+                            <span class="text-sm text-gray-600">What do real owners love and hate?</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auction Intelligence -->
+                <div class="bg-slate-800 text-white p-6 rounded-2xl shadow-md">
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-4">♟️ Auction Intelligence</h3>
+                    <div class="space-y-4">
+                         <button class="ai-button w-full text-left p-4 rounded-lg bg-slate-700 hover:bg-slate-600 transition-colors" data-prompt="Act as an auction intelligence expert. Provide a tutorial on how to analyze bidder patterns in an online car auction.">
+                            <span class="font-semibold">Bidder Pattern Analysis</span><br>
+                            <span class="text-sm text-slate-300">Learn to read the bidding room.</span>
+                        </button>
+                        <button class="ai-button w-full text-left p-4 rounded-lg bg-slate-700 hover:bg-slate-600 transition-colors" data-prompt="Act as an auction intelligence expert. Create a guide on how to perform a background check on a seller.">
+                            <span class="font-semibold">Seller Background Check</span><br>
+                            <span class="text-sm text-slate-300">Research the seller's history.</span>
+                        </button>
+                    </div>
+                </div>
+                
+                 <!-- Pro Buyer Tools -->
+                <div class="bg-blue-50 p-6 rounded-2xl shadow-md border border-blue-200">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-4">🔧 Pro Buyer Tools</h3>
+                    <div class="space-y-4">
+                        <button id="ppi-button" class="w-full text-left p-4 rounded-lg bg-white hover:bg-blue-100 transition-colors shadow-sm">
+                            <span class="font-semibold">Generate PPI Checklist</span><br>
+                            <span class="text-sm text-gray-600">Get a custom inspection list.</span>
+                        </button>
+                        <button class="ai-button w-full text-left p-4 rounded-lg bg-white hover:bg-blue-100 transition-colors shadow-sm" data-prompt="Act as a master mechanic. For a 2005 Ferrari 360, suggest common but essential preventative maintenance items a new owner should address immediately.">
+                            <span class="font-semibold">New Owner Maintenance Plan</span><br>
+                            <span class="text-sm text-gray-600">First things to check and service.</span>
+                        </button>
+                    </div>
+                </div>
+                
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 mt-12">
+        <div class="container mx-auto px-4 lg:px-6 py-8">
+            <div class="text-center">
+                <p>&copy; 2025 Car Review Expert. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- AI Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-backdrop">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col modal-content scale-95">
+            <header class="flex justify-between items-center p-6 border-b">
+                <h2 id="modal-title" class="text-2xl font-bold text-indigo-800">✨ AI-Powered Insight</h2>
+                <button id="close-modal-button" class="text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </header>
+            <main id="modal-body" class="p-8 overflow-y-auto flex-grow">
+                <div id="modal-loader" class="text-center py-12 hidden">
+                    <div class="lds-dual-ring" style="border-color: #4f46e5 transparent #4f46e5 transparent;"></div>
+                    <p class="text-gray-600 mt-4">Generating insights with Gemini...</p>
+                </div>
+                <div id="modal-content-area">
+                    <div id="modal-text" class="prose max-w-none text-gray-700"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // --- Image Gallery ---
+        const gallery = document.getElementById('gallery');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        nextBtn.addEventListener('click', () => {
+            gallery.scrollBy({ left: gallery.clientWidth, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            gallery.scrollBy({ left: -gallery.clientWidth, behavior: 'smooth' });
+        });
+
+        // --- Gemini API & Modal Logic ---
+        const aiModal = document.getElementById('ai-modal');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const aiButtons = document.querySelectorAll('.ai-button');
+        const ppiButton = document.getElementById('ppi-button');
+        
+        const modalTitle = document.getElementById('modal-title');
+        const modalLoader = document.getElementById('modal-loader');
+        const modalContentArea = document.getElementById('modal-content-area');
+        const modalText = document.getElementById('modal-text');
+
+        const openModal = () => {
+            aiModal.classList.remove('hidden');
+            setTimeout(() => {
+                aiModal.classList.add('opacity-100');
+                aiModal.querySelector('.modal-content').classList.remove('scale-95');
+                aiModal.querySelector('.modal-content').classList.add('scale-100');
+            }, 10);
+        };
+
+        const closeModal = () => {
+             aiModal.classList.remove('opacity-100');
+             aiModal.querySelector('.modal-content').classList.add('scale-95');
+             aiModal.querySelector('.modal-content').classList.remove('scale-100');
+            setTimeout(() => {
+                aiModal.classList.add('hidden');
+            }, 300);
+        };
+
+        closeModalButton.addEventListener('click', closeModal);
+        aiModal.addEventListener('click', (e) => {
+            if (e.target === aiModal) closeModal();
+        });
+
+        function simpleMarkdownToHtml(markdown) {
+            let html = markdown
+                .replace(/^### (.*$)/gim, '<h3 class="text-xl font-bold mt-4 mb-2">$1</h3>')
+                .replace(/^\* (.*$)/gim, '<li class="ml-4">$1</li>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Wrap list items in ul
+            html = html.replace(/<li class="ml-4">.*/g, (match) => {
+                if (!match.startsWith('<ul>')) {
+                    return '<ul>' + match;
+                }
+                return match;
+            });
+            html = html.replace(/<\/li>(?!<li)/g, '</li></ul>');
+            
+            return html.split('\n').map(p => p.trim().startsWith('<') ? p : `<p>${p}</p>`).join('');
+        }
+
+        async function callGeminiAPI(prompt, retries = 3, delay = 1000) {
+            const systemPrompt = "You are a world-class automotive analyst. Your name is Alex. Provide a concise, well-structured response based on the user's query about a car. Use markdown for formatting.";
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`API call failed with status: ${response.status}`);
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    return candidate.content.parts[0].text;
+                } else {
+                    return "Sorry, I couldn't generate a valid response. Please try again later.";
+                }
+
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                 if (retries > 0) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return callGeminiAPI(prompt, retries - 1, delay * 2);
+                }
+                return "An error occurred while connecting to the AI service. Please try again.";
+            }
+        }
+        
+        async function performAIRequest(prompt, title) {
+            openModal();
+            modalTitle.textContent = title;
+            modalContentArea.classList.add('hidden');
+            modalLoader.classList.remove('hidden');
+            
+            const resultText = await callGeminiAPI(prompt);
+
+            modalLoader.classList.add('hidden');
+            modalContentArea.classList.remove('hidden');
+            modalText.innerHTML = simpleMarkdownToHtml(resultText);
+        }
+        
+        aiButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const prompt = button.dataset.prompt;
+                const featureTitle = button.querySelector('span.font-semibold').textContent;
+                performAIRequest(prompt, featureTitle);
+            });
+        });
+
+        ppiButton.addEventListener('click', () => {
+            const prompt = `Create a detailed pre-purchase inspection (PPI) checklist for a 2005 Ferrari 360 Spider. The checklist should be comprehensive and cover engine, transmission, suspension, brakes, interior, exterior, and electronics. Highlight any common or notorious issues specific to this model using bold text.`;
+            const title = `PPI Checklist: 2005 Ferrari 360 Spider`;
+            performAIRequest(prompt, title);
+        });
+        // --- Scoring Grid Logic ---
+(function () {
+  const TOTALS = {
+    exterior: { max: 20, el: document.getElementById('subtotal-exterior') },
+    interior: { max: 20, el: document.getElementById('subtotal-interior') },
+    mechanical: { max: 30, el: document.getElementById('subtotal-mechanical') },
+    history: { max: 20, el: document.getElementById('subtotal-history') },
+  };
+  const OVERALL_MAX = 90;
+
+  // Map each criterion to its parent category for subtotal routing
+  const CRITERION_CATEGORY = {
+    paint_bodywork: 'exterior',
+    rust: 'exterior',
+    wheels_tires: 'exterior',
+    glass_mirrors: 'exterior',
+
+    seats: 'interior',
+    dashboard: 'interior',
+    cleanliness: 'interior',
+    electronics: 'interior',
+
+    engine: 'mechanical',
+    transmission: 'mechanical',
+    brakes: 'mechanical',
+    suspension: 'mechanical',
+    exhaust: 'mechanical',
+
+    title: 'history',
+    service_records: 'history',
+    inspection: 'history',
+    recalls: 'history',
+  };
+
+  const radios = Array.from(document.querySelectorAll('#car-evaluation-grid .score-radio'));
+  const overallEl = document.getElementById('overall-points');
+  const completionEl = document.getElementById('completion-status');
+  const exportBtn = document.getElementById('export-grid');
+  const resetBtn = document.getElementById('reset-grid');
+
+  function compute() {
+    // Subtotals by category
+    const subtotals = { exterior: 0, interior: 0, mechanical: 0, history: 0 };
+
+    // Counts
+    let completed = 0;
+    const totalCriteria = new Set(Object.keys(CRITERION_CATEGORY)).size;
+
+    // Collect selection values and build a payload
+    const payload = {};
+    Object.keys(CRITERION_CATEGORY).forEach(key => (payload[key] = null));
+
+    radios.forEach(r => {
+      if (r.checked) {
+        const wrapper = r.closest('[data-criterion]');
+        const criterion = wrapper?.dataset?.criterion;
+        const val = Number(r.value);
+        if (criterion && !Number.isNaN(val)) {
+          payload[criterion] = val;
+          completed += 1;
+          const cat = CRITERION_CATEGORY[criterion];
+          subtotals[cat] += val;
+        }
+      }
+    });
+
+    // Update subtotal UI
+    Object.entries(subtotals).forEach(([cat, val]) => {
+      const tgt = TOTALS[cat].el;
+      if (tgt) tgt.textContent = `${val} / ${TOTALS[cat].max}`;
+    });
+
+    // Update overall
+    const overall = Object.values(subtotals).reduce((a, b) => a + b, 0);
+    overallEl.textContent = `${overall} / ${OVERALL_MAX}`;
+
+    // Update completion
+    completionEl.textContent = `${completed} of ${totalCriteria} sub-criteria scored`;
+
+    // Return state for export
+    return { subtotals, overall, completed, totalCriteria, payload };
+  }
+
+  // Initial compute
+  compute();
+
+  // React to changes
+  radios.forEach(r => r.addEventListener('change', compute));
+
+  // Export JSON
+  exportBtn?.addEventListener('click', () => {
+    const state = compute();
+    const data = {
+      vehicle: {
+        title: document.querySelector('h1')?.textContent?.trim() || '',
+        vin: (document.querySelector('#carfax-vin')?.textContent || '').trim(),
+      },
+      grid: {
+        payload: state.payload,
+        subtotals: state.subtotals,
+        overall_points: state.overall,
+        overall_max: OVERALL_MAX,
+        completion: `${state.completed}/${state.totalCriteria}`,
+        timestamp: new Date().toISOString(),
+      },
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'car-evaluation-grid.json';
+    document.body.appendChild(a);
+    a.click();
+    URL.revokeObjectURL(url);
+    a.remove();
+  });
+
+  // Reset
+  resetBtn?.addEventListener('click', () => {
+    radios.forEach(r => (r.checked = false));
+    compute();
+    // Light visual cue
+    resetBtn.classList.add('ring-2', 'ring-indigo-300');
+    setTimeout(() => resetBtn.classList.remove('ring-2', 'ring-indigo-300'), 600);
+  });
+})();
+
+    </script>
+</body>
+</html>
+

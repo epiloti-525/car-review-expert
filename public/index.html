@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Review Expert - In-Depth Auction Analysis</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1600x900/1e293b/ffffff?text=Classic+Car');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-glow {
+            transition: all 0.3s ease-in-out;
+        }
+        .card-glow:hover {
+            box-shadow: 0 10px 40px -10px rgba(29, 78, 216, 0.3); /* blue-700 with opacity */
+            transform: translateY(-5px);
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+        .lds-dual-ring {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+        }
+        .lds-dual-ring:after {
+            content: " ";
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin: 8px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            border-color: #4f46e5 transparent #4f46e5 transparent;
+            animation: lds-dual-ring 1.2s linear infinite;
+        }
+        @keyframes lds-dual-ring {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-6 py-4">
+            <div class="flex justify-between items-center">
+            <a href="/index.html" class="text-2xl font-bold text-blue-700">Car Review Expert</a>    
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Reports</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Makes</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">About</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-700 transition-colors">Subscribe</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">Become a Member</a>
+                    <button id="mobile-menu-button" class="lg:hidden text-gray-600 hover:text-blue-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4">
+             <a href="#" class="block py-2 text-gray-600 hover:text-blue-700">Reports</a>
+             <a href="#" class="block py-2 text-gray-600 hover:text-blue-700">Makes</a>
+             <a href="#" class="block py-2 text-gray-600 hover:text-blue-700">About</a>
+             <a href="#" class="block py-2 text-gray-600 hover:text-blue-700">Subscribe</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg text-white">
+            <div class="container mx-auto px-4 lg:px-6 py-24 md:py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">In-Depth Analysis for the Informed Enthusiast</h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8">Go beyond the listing. We provide the expert analysis, market data, and history you need to bid with confidence.</p>
+                <div class="max-w-xl mx-auto">
+                    <div class="relative">
+                        <input type="search" placeholder="Search by make, model, year..." class="w-full p-4 pr-20 rounded-lg text-gray-800 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        <button class="absolute top-1/2 right-2 -translate-y-1/2 bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Search</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Reports Section -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Latest Expert Reports</h2>
+                    <p class="text-gray-600 mt-2">Hand-picked analysis from recent auctions.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Report Card 1 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg card-glow">
+                        <div class="relative">
+                            <img src="https://placehold.co/600x400/334155/ffffff?text=1995+Porsche+911" alt="Car Image" class="w-full h-56 object-cover">
+                            <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">PREMIUM</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-500 mb-1">Bring a Trailer</p>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">1995 Porsche 911 Carrera</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">A detailed look into this low-mileage 993, including a paint meter reading analysis and a breakdown of recent service records...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-blue-700">Market Value: ~$85k</span>
+                                <a href="car-report-template.html" class="font-semibold text-blue-600 hover:text-blue-800">Read Report &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Card 2 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg card-glow">
+                        <div class="relative">
+                           <img src="https://placehold.co/600x400/94a3b8/ffffff?text=1967+Ford+Mustang" alt="Car Image" class="w-full h-56 object-cover">
+                           <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">PREMIUM</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-500 mb-1">Cars & Bids</p>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">1967 Ford Mustang Fastback</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">This restomod features several desirable upgrades, but our report dives into potential pitfalls with the chassis and aftermarket wiring...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-blue-700">Rating: Good Deal</span>
+                                <a href="#" class="font-semibold text-blue-600 hover:text-blue-800">Read Report &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Card 3 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg card-glow">
+                        <div class="relative">
+                            <img src="https://placehold.co/600x400/475569/ffffff?text=2006+BMW+M3" alt="Car Image" class="w-full h-56 object-cover">
+                            <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">PREMIUM</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-gray-500 mb-1">Bring a Trailer</p>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">2006 BMW M3 Competition</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">ZCP package E46s are highly sought after. We analyze the subframe inspection photos and compare recent sales data to determine fair value...</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-blue-700">Watch List</span>
+                                <a href="#" class="font-semibold text-blue-600 hover:text-blue-800">Read Report &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Value Proposition Section -->
+        <section class="py-16 md:py-24 bg-slate-100">
+            <div class="container mx-auto px-4 lg:px-6">
+                 <div class="text-center mb-12 max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold">Your Unfair Advantage in Car Bidding</h2>
+                    <p class="text-gray-600 mt-2">We consolidate everything you need to know into one, easy-to-read report.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6">
+                        <svg class="w-12 h-12 mx-auto text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="text-xl font-semibold mb-2">Expert Analysis</h3>
+                        <p class="text-gray-600">Our team lives and breathes cars. We spot the details others miss.</p>
+                    </div>
+                    <div class="p-6">
+                        <svg class="w-12 h-12 mx-auto text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        <h3 class="text-xl font-semibold mb-2">Market Data & Comps</h3>
+                        <p class="text-gray-600">We track sales data to give you a clear picture of a car's true market value.</p>
+                    </div>
+                    <div class="p-6">
+                        <svg class="w-12 h-12 mx-auto text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V7c0-1.1.9-2 2-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <h3 class="text-xl font-semibold mb-2">Comprehensive History</h3>
+                        <p class="text-gray-600">From CarFax summaries to known model issues, we cover all the bases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Features Section -->
+        <section class="py-16 md:py-24 bg-indigo-50">
+            <div class="container mx-auto px-4 lg:px-6">
+                 <div class="text-center mb-12 max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-indigo-800">✨ AI-Powered Insights</h2>
+                    <p class="text-gray-600 mt-2">Leverage the power of Gemini to get instant summaries, trend analysis, and owner sentiment for any car.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- AI Feature 1: Summary -->
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center card-glow">
+                        <svg class="w-12 h-12 mx-auto text-indigo-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" /></svg>
+                        <h3 class="text-xl font-semibold mb-2">AI-Generated Summaries</h3>
+                        <p class="text-gray-600 mb-6">Too long; didn't read? Get a bulleted summary of any auction listing in seconds. Highlights service records, modifications, and potential issues.</p>
+                        <button class="ai-button bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors w-full" data-prompt="Summarize a car auction listing for a 1995 Porsche 911. Include key details about mileage, service history, and recent repairs mentioned in the text.">✨ Generate Summary</button>
+                    </div>
+                     <!-- AI Feature 2: Trends -->
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center card-glow">
+                        <svg class="w-12 h-12 mx-auto text-indigo-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-3.75-.625m3.75.625l-6.25 3.75" /></svg>
+                        <h3 class="text-xl font-semibold mb-2">Market Trend Analysis</h3>
+                        <p class="text-gray-600 mb-6">Is this car's price trending up or down? Get an AI-powered analysis of recent sales data and market sentiment for any model.</p>
+                         <button class="ai-button bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors w-full" data-prompt="Analyze the market trend for a 2006 BMW M3 Competition Package. Is the value increasing, decreasing, or stable? Provide data points from recent auction results.">✨ Analyze Trends</button>
+                    </div>
+                     <!-- AI Feature 3: Sentiment -->
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center card-glow">
+                        <svg class="w-12 h-12 mx-auto text-indigo-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.228a4.5 4.5 0 00-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 001.13-1.897L16.5 7.5l2.25 2.25L8.25 18z" /></svg>
+                        <h3 class="text-xl font-semibold mb-2">Owner Sentiment</h3>
+                        <p class="text-gray-600 mb-6">What do real owners say? We'll analyze forums and reviews to find the most common praises and complaints for any vehicle.</p>
+                        <button class="ai-button bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors w-full" data-prompt="What is the general owner sentiment for the 1967 Ford Mustang Fastback? Summarize common praises and complaints from forums and owner reviews.">✨ Get Owner Insights</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Dream Car Finder -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 lg:px-6">
+                <div class="max-w-3xl mx-auto text-center bg-slate-50 p-8 md:p-12 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-3xl md:text-4xl font-bold text-indigo-800">✨ Find Your Perfect Classic</h2>
+                    <p class="text-gray-600 mt-4 mb-6">Describe your ideal car—think about style, performance, what you'll use it for, and your budget. Our AI analyst will suggest some great matches for you.</p>
+                    <textarea id="dream-car-input" class="w-full p-4 rounded-lg text-gray-800 border-2 border-slate-200 focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:border-indigo-400 transition" rows="4" placeholder="e.g., 'I'm looking for a fun, reliable Japanese sports car from the 90s for weekend drives. My budget is around $30,000. I value a good manual transmission and a timeless design.'"></textarea>
+                    <button id="dream-car-button" class="mt-6 bg-indigo-600 text-white px-8 py-3 rounded-lg text-lg font-bold hover:bg-indigo-700 transition-colors w-full sm:w-auto">✨ Let's Find It!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auction Intelligence Section -->
+        <section class="py-16 md:py-24 bg-slate-800 text-white">
+            <div class="container mx-auto px-4 lg:px-6">
+                 <div class="text-center mb-12 max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-cyan-400">♟️ Auction Intelligence</h2>
+                    <p class="text-slate-300 mt-2">Win your next auction by understanding the players. Learn to analyze bidder behavior, research sellers, and identify key market influencers.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Intel Feature 1: Bidder Patterns -->
+                    <div class="bg-slate-700 p-8 rounded-xl shadow-lg text-center card-glow border border-slate-600">
+                        <svg class="w-12 h-12 mx-auto text-cyan-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Bidder Pattern Analysis</h3>
+                        <p class="text-slate-300 mb-6">Learn to spot the difference between a serious buyer, a casual bidder, and someone just driving the price up. Analyze bidding history to predict their next move.</p>
+                        <button class="ai-button bg-cyan-500 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-cyan-400 transition-colors w-full" data-prompt="Act as an auction intelligence expert. Provide a tutorial on how to analyze bidder patterns in an online car auction. Explain how to identify 'snipers', 'nibblers', and bidders who are emotionally pushing the price up.">♟️ Learn Bidder Analysis</button>
+                    </div>
+                     <!-- Intel Feature 2: Seller Background -->
+                    <div class="bg-slate-700 p-8 rounded-xl shadow-lg text-center card-glow border border-slate-600">
+                        <svg class="w-12 h-12 mx-auto text-cyan-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Seller Background Check</h3>
+                        <p class="text-slate-300 mb-6">Is the seller a reputable dealer, a known collector, or a first-time seller? We'll teach you how to research their history for clues about the car's quality and their transparency.</p>
+                         <button class="ai-button bg-cyan-500 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-cyan-400 transition-colors w-full" data-prompt="Act as an auction intelligence expert. Create a guide on how to perform a background check on a seller from a site like Bring a Trailer. Include steps like checking their comment history, previous auctions, and presence on other automotive forums.">♟️ Learn Seller Research</button>
+                    </div>
+                     <!-- Intel Feature 3: Network Mapping -->
+                    <div class="bg-slate-700 p-8 rounded-xl shadow-lg text-center card-glow border border-slate-600">
+                        <svg class="w-12 h-12 mx-auto text-cyan-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.228a4.5 4.5 0 00-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 001.13-1.897L16.5 7.5l2.25 2.25L8.25 18z" /></svg>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Network Mapping</h3>
+                        <p class="text-slate-300 mb-6">Who are the key players for this specific model? Learn how to identify and connect with well-known collectors and experts who might be silently watching or bidding on the car.</p>
+                        <button class="ai-button bg-cyan-500 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-cyan-400 transition-colors w-full" data-prompt="Act as an auction intelligence expert. Explain the concept of 'network mapping' in car auctions. Describe how to identify key influencers, collectors, and specialists for a niche vehicle (e.g., a Lancia Delta Integrale) and how their potential interest could affect the final auction price.">♟️ Learn Network Mapping</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pro Buyer & Owner Tools Section -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 lg:px-6">
+                 <div class="text-center mb-12 max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">🔧 Pro Buyer & Owner Tools</h2>
+                    <p class="text-gray-600 mt-2">Go beyond bidding. Get custom pre-purchase checklists and expert modification advice for your next car or project.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Tool 1: Custom PPI Checklist -->
+                    <div class="bg-slate-50 p-8 rounded-xl shadow-sm text-center border border-slate-200">
+                        <svg class="w-12 h-12 mx-auto text-blue-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /> </svg>
+                        <h3 class="text-xl font-semibold mb-2">Custom PPI Checklist</h3>
+                        <p class="text-gray-600 mb-6">Enter a car's details to generate a specific pre-purchase inspection list, covering common issues for that exact model.</p>
+                        <div class="space-y-4">
+                            <input id="ppi-year" type="text" placeholder="Year (e.g., 1995)" class="w-full p-3 rounded-lg border-2 border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            <input id="ppi-make" type="text" placeholder="Make (e.g., Porsche)" class="w-full p-3 rounded-lg border-2 border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            <input id="ppi-model" type="text" placeholder="Model (e.g., 911 Carrera)" class="w-full p-3 rounded-lg border-2 border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                        </div>
+                        <button id="ppi-button" class="mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full">✨ Generate Checklist</button>
+                    </div>
+                     <!-- Tool 2: Upgrade & Mod Advisor -->
+                    <div class="bg-slate-50 p-8 rounded-xl shadow-sm text-center border border-slate-200">
+                        <svg class="w-12 h-12 mx-auto text-blue-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.472-2.472a3.375 3.375 0 00-4.773-4.773L6.75 11.42m5.877 5.877l-5.877-5.877m0 0a3.375 3.375 0 00-4.773 4.773l2.472 2.472" /> </svg>
+                        <h3 class="text-xl font-semibold mb-2">Upgrade & Mod Advisor</h3>
+                        <p class="text-gray-600 mb-6">Planning a project? Get AI-driven advice on the best upgrades for your goals, from performance tuning to period-correct restorations and reliable daily driving.</p>
+                        <button class="ai-button bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full mt-24" data-prompt="Act as a master mechanic and car tuner. For a 2005 Subaru WRX STI, suggest modifications to improve handling for weekend track use. List specific part types (e.g., coilovers, sway bars) and reputable brands.">✨ Get Upgrade Ideas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription CTA Section -->
+        <section class="bg-blue-700 text-white">
+            <div class="container mx-auto px-4 lg:px-6 py-16 text-center">
+                <h2 class="text-3xl font-bold mb-2">Unlock Full Access</h2>
+                <p class="text-blue-200 mb-8 max-w-2xl mx-auto">Become a member to view unlimited reports, access detailed market data, and join the conversation in our members-only comments.</p>
+                <a href="#" class="bg-white text-blue-700 px-8 py-3 rounded-lg text-lg font-bold hover:bg-slate-200 transition-colors">Subscribe Now for $19/mo</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300">
+        <div class="container mx-auto px-4 lg:px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <p>&copy; 2025 Car Review Expert. All Rights Reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">About</a>
+                    <a href="#" class="hover:text-white">Contact</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-backdrop">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col modal-content scale-95">
+            <header class="flex justify-between items-center p-6 border-b">
+                <h2 id="modal-title" class="text-2xl font-bold text-indigo-800">✨ AI-Powered Insight</h2>
+                <button id="close-modal-button" class="text-gray-400 hover:text-gray-700 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </header>
+            <main id="modal-body" class="p-8 overflow-y-auto flex-grow">
+                 <!-- Loading Indicator -->
+                <div id="modal-loader" class="text-center py-12 hidden">
+                    <div class="lds-dual-ring" style="border-color: #4f46e5 transparent #4f46e5 transparent;"></div>
+                    <p class="text-gray-600 mt-4">Generating insights with Gemini...</p>
+                </div>
+                <!-- Content -->
+                <div id="modal-content-area">
+                    <div id="modal-text" class="prose max-w-none text-gray-700"></div>
+                    <div id="modal-sources" class="mt-8 hidden">
+                        <h4 class="font-semibold text-gray-800 border-b pb-2 mb-2">Sources:</h4>
+                        <ul id="modal-sources-list" class="list-disc list-inside text-sm text-blue-600"></ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Gemini API & Modal Logic ---
+        const aiModal = document.getElementById('ai-modal');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const aiButtons = document.querySelectorAll('.ai-button');
+        const dreamCarButton = document.getElementById('dream-car-button');
+        const dreamCarInput = document.getElementById('dream-car-input');
+        const ppiButton = document.getElementById('ppi-button');
+        const ppiYearInput = document.getElementById('ppi-year');
+        const ppiMakeInput = document.getElementById('ppi-make');
+        const ppiModelInput = document.getElementById('ppi-model');
+        
+        const modalTitle = document.getElementById('modal-title');
+        const modalLoader = document.getElementById('modal-loader');
+        const modalContentArea = document.getElementById('modal-content-area');
+        const modalText = document.getElementById('modal-text');
+        const modalSources = document.getElementById('modal-sources');
+        const modalSourcesList = document.getElementById('modal-sources-list');
+
+        // Function to open the modal
+        const openModal = () => {
+            aiModal.classList.remove('hidden');
+            setTimeout(() => {
+                aiModal.querySelector('.modal-backdrop').classList.add('opacity-100');
+                aiModal.querySelector('.modal-content').classList.remove('scale-95');
+                aiModal.querySelector('.modal-content').classList.add('scale-100');
+            }, 10);
+        };
+
+        // Function to close the modal
+        const closeModal = () => {
+             aiModal.querySelector('.modal-backdrop').classList.remove('opacity-100');
+             aiModal.querySelector('.modal-content').classList.add('scale-95');
+             aiModal.querySelector('.modal-content').classList.remove('scale-100');
+            setTimeout(() => {
+                aiModal.classList.add('hidden');
+            }, 300);
+        };
+
+        // Close modal listeners
+        closeModalButton.addEventListener('click', closeModal);
+        aiModal.addEventListener('click', (e) => {
+            if (e.target === aiModal) {
+                closeModal();
+            }
+        });
+
+        function simpleMarkdownToHtml(markdown) {
+            let html = '';
+            let inList = false;
+            const lines = markdown.split('\n').filter(line => line.trim() !== '');
+
+            lines.forEach((line, index) => {
+                line = line.trim();
+                // Headers
+                if (line.startsWith('### ')) {
+                    if (inList) { html += '</ul>'; inList = false; }
+                    html += `<h3 class="text-xl font-bold mt-4 mb-2">${line.substring(4)}</h3>`;
+                } 
+                // List items
+                else if (line.startsWith('* ')) {
+                    if (!inList) { html += '<ul class="list-disc list-inside space-y-1 mt-2">'; inList = true; }
+                    html += `<li>${line.substring(2).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</li>`;
+                }
+                // Paragraphs
+                else {
+                    if (inList) { html += '</ul>'; inList = false; }
+                     html += `<p class="mb-2">${line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>`;
+                }
+            });
+
+            if (inList) { html += '</ul>'; }
+            return html;
+        }
+
+
+        // --- Live Gemini API Call ---
+        async function callGeminiAPI(prompt, retries = 3, delay = 1000) {
+            const systemPrompt = "You are a world-class automotive analyst. Your name is Alex. Provide a concise, well-structured response based on the user's query about a car. Use markdown for formatting, such as '### Title' for titles and '* bullet point' for lists.";
+            const apiKey = ""; // Leave this empty.
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    if (response.status === 429 && retries > 0) { // Too Many Requests
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return callGeminiAPI(prompt, retries - 1, delay * 2); // Exponential backoff
+                    }
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                    return { text, sources };
+                } else {
+                    console.error("Invalid response structure from API:", result);
+                    return { text: "Sorry, I couldn't generate a valid response. The model may be unavailable. Please try again later.", sources: [] };
+                }
+
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                if (retries > 0) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return callGeminiAPI(prompt, retries - 1, delay * 2);
+                }
+                return { text: "An error occurred while connecting to the AI service. Please check your network connection and try again.", sources: [] };
+            }
+        }
+        
+        async function performAIRequest(prompt, title) {
+            openModal();
+            modalTitle.textContent = `${title}`;
+            modalContentArea.classList.add('hidden');
+            modalLoader.classList.remove('hidden');
+            
+            modalText.innerHTML = '';
+            modalSourcesList.innerHTML = '';
+            modalSources.classList.add('hidden');
+
+            const result = await callGeminiAPI(prompt);
+
+            modalLoader.classList.add('hidden');
+            modalContentArea.classList.remove('hidden');
+            modalText.innerHTML = simpleMarkdownToHtml(result.text);
+
+            if (result.sources && result.sources.length > 0) {
+                result.sources.forEach(source => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = source.uri;
+                    a.textContent = source.title;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.className = "hover:underline";
+                    li.appendChild(a);
+                    modalSourcesList.appendChild(li);
+                });
+                modalSources.classList.remove('hidden');
+            }
+        }
+        
+        function showTemporaryMessage(message, isError = true) {
+            const tempAlert = document.createElement('div');
+            const bgColor = isError ? 'bg-red-600' : 'bg-blue-600';
+            tempAlert.className = `fixed top-5 left-1/2 -translate-x-1/2 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-[100]`;
+            tempAlert.textContent = message;
+            document.body.appendChild(tempAlert);
+            setTimeout(() => tempAlert.remove(), 3000);
+        }
+
+        // Handle pre-defined AI button clicks
+        aiButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const prompt = button.dataset.prompt;
+                const featureTitle = button.textContent.trim();
+                performAIRequest(prompt, featureTitle);
+            });
+        });
+
+        // Handle Dream Car finder button click
+        dreamCarButton.addEventListener('click', () => {
+            const userInput = dreamCarInput.value;
+            if (userInput.trim() === '') {
+                showTemporaryMessage('Please describe your dream car in the text box.');
+                return;
+            }
+            const prompt = `Based on the following description, recommend three classic or enthusiast cars. For each car, provide a short paragraph explaining why it's a good fit. Description: "${userInput}"`;
+            performAIRequest(prompt, "✨ Your Perfect Classic Matches");
+        });
+
+        // Handle PPI Checklist button click
+        ppiButton.addEventListener('click', () => {
+            const year = ppiYearInput.value.trim();
+            const make = ppiMakeInput.value.trim();
+            const model = ppiModelInput.value.trim();
+
+            if (!year || !make || !model) {
+                showTemporaryMessage('Please fill in all three fields for the checklist.');
+                return;
+            }
+
+            const prompt = `Create a detailed pre-purchase inspection (PPI) checklist for a ${year} ${make} ${model}. The checklist should be comprehensive and cover engine, transmission, suspension, brakes, interior, exterior, and electronics. Highlight any common or notorious issues specific to this model using bold text.`;
+            const title = `✨ PPI Checklist: ${year} ${make} ${model}`;
+            performAIRequest(prompt, title);
+        });
+
+    </script>
+
+</body>
+</html>
+
